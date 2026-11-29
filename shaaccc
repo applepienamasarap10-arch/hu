@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>https://iloveshaco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pink: #ffeef4;
+      --card-white: #ffffff;
+      --kitty-pink: #ff7eb3;
+      --kitty-hot: #ff4d94;
+      --kitty-bow: #ff2e63;
+      --kitty-nose: #ffd13b;
+      --outline: #3a232c;
+      --soft-shadow: 0 12px 30px rgba(255, 105, 165, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-pink);
+      background-image:
+        radial-gradient(#ffc2d9 2px, transparent 2px),
+        radial-gradient(#ffd9e8 2px, #ffeef4 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Simulated Kawaii Browser Bar */
+    .browser-bar {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-white);
+      border: 3px solid var(--outline);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 var(--outline);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      z-index: 10;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--outline);
+    }
+    .dot.r { background: #ff5c8a; }
+    .dot.y { background: #ffd13b; }
+    .dot.g { background: #7ae582; }
+
+    .url-box {
+      flex: 1;
+      background: #fff5f8;
+      border: 2px solid #ffb3cf;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--kitty-hot);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .bar-btn {
+      background: #ffe0ec;
+      border: 2px solid var(--outline);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s ease;
+    }
+    .bar-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Main Card */
+    .main-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-white);
+      border: 3.5px solid var(--outline);
+      border-radius: 32px;
+      padding: 28px 20px 26px;
+      box-shadow: 0 10px 0 var(--outline), var(--soft-shadow);
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe3ee;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      color: var(--kitty-bow);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--kitty-hot);
+      text-shadow: 2px 2px 0 #ffd1e3;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: #7d5364;
+      margin-bottom: 16px;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      display: inline-block;
+      background: #fff4f8;
+      border: 2.5px solid var(--outline);
+      border-radius: 18px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--outline);
+      position: relative;
+      margin-bottom: 8px;
+      min-height: 40px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 9px 0;
+      border-style: solid;
+      border-color: var(--outline) transparent transparent;
+    }
+
+    /* Hello Kitty SVG Stage */
+    .kitty-stage {
+      width: 240px;
+      height: 220px;
+      margin: 4px auto 12px;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .kitty-stage:hover {
+      transform: scale(1.04);
+    }
+    .kitty-stage.bounce {
+      animation: kittyBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes kittyBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12, 0.92) translateY(6px); }
+      70% { transform: scale(0.95, 1.06) translateY(-10px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .wave-arm {
+      transform-origin: 175px 155px;
+      animation: gentleWave 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 12px 20px;
+      border-radius: 18px;
+      border: 3px solid var(--outline);
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--outline);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    .btn-love {
+      background: var(--kitty-pink);
+      color: #ffffff;
+    }
+    .btn-note {
+      background: #fff3b0;
+      color: var(--outline);
+    }
+
+    /* Expandable Love Note */
+    .love-note {
+      display: none;
+      margin-top: 18px;
+      background: #fff6fa;
+      border: 2.5px dashed var(--kitty-hot);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .love-note.open {
+      display: block;
+    }
+    .love-note p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #593342;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Hearts */
+    .floater {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 999;
+      animation: floatUp 1.4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      50% { opacity: 1; transform: translate(-50%, -130%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -220%) scale(0.9); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      background: var(--outline);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simulated Browser Header -->
+  <div class="browser-bar">
+    <div class="dots">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+    </div>
+    <div class="url-box">
+      <span>🔒</span>
+      <span>https://iloveshaco</span>
+    </div>
+    <button class="bar-btn" id="copyBtn" title="Copy Link">📋</button>
+    <button class="bar-btn" id="soundBtn" title="Toggle Cute Sound">🔊</button>
+  </div>
+
+  <!-- Main Card -->
+  <main class="main-card">
+    <div class="badge">🎀 official shaco fan club 🎀</div>
+    <h1>i love shaco!!</h1>
+    <p class="subtitle">tap hello kitty to send extra love &amp; bows</p>
+
+    <div class="speech-bubble" id="speechBubble">shaco is my favorite person! ♡</div>
+
+    <!-- Custom Cute Hello Kitty SVG -->
+    <div class="kitty-stage" id="kittyStage" role="button" aria-label="Tap Hello Kitty">
+      <svg viewBox="0 0 240 220" width="100%" height="100%">
+        <!-- Left Arm -->
+        <ellipse cx="68" cy="162" rx="18" ry="13" transform="rotate(-25 68 162)" fill="#ffffff" stroke="#3a232c" stroke-width="5"/>
+        <!-- Right Waving Arm -->
+        <g class="wave-arm">
+          <ellipse cx="174" cy="154" rx="18" ry="13" transform="rotate(-35 174 154)" fill="#ffffff" stroke="#3a232c" stroke-width="5"/>
+        </g>
+
+        <!-- Cute Pink Dress / Overalls -->
+        <path d="M84 142 Q120 136 156 142 L166 192 Q120 202 74 192 Z" fill="#ff7eb3" stroke="#3a232c" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Shirt Collar -->
+        <path d="M95 141 Q120 155 145 141" fill="#ffffff" stroke="#3a232c" stroke-width="4.5"/>
+        <!-- Overall Buttons -->
+        <circle cx="96" cy="160" r="4.5" fill="#ffd13b" stroke="#3a232c" stroke-width="2.5"/>
+        <circle cx="144" cy="160" r="4.5" fill="#ffd13b" stroke="#3a232c" stroke-width="2.5"/>
+
+        <!-- Feet -->
+        <ellipse cx="96" cy="197" rx="17" ry="10" fill="#ffffff" stroke="#3a232c" stroke-width="5"/>
+        <ellipse cx="144" cy="197" rx="17" ry="10" fill="#ffffff" stroke="#3a232c" stroke-width="5"/>
+
+        <!-- Left Ear -->
+        <path d="M56 76 L46 34 L88 54 Z" fill="#ffffff" stroke="#3a232c" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Right Ear -->
+        <path d="M184 76 L194 34 L152 54 Z" fill="#ffffff" stroke="#3a232c" stroke-width="5.5" stroke-linejoin="round"/>
+
+        <!-- Head -->
+        <ellipse cx="120" cy="102" rx="74" ry="56" fill="#ffffff" stroke="#3a232c" stroke-width="5.5"/>
+
+        <!-- Blush -->
+        <ellipse cx="75" cy="116" rx="11" ry="6.5" fill="#ffb3d1" opacity="0.85"/>
+        <ellipse cx="165" cy="116" rx="11" ry="6.5" fill="#ffb3d1" opacity="0.85"/>
+
+        <!-- Eyes (Default Open) -->
+        <g id="eyesOpen">
+          <ellipse cx="86" cy="104" rx="5.5" ry="7.5" fill="#3a232c"/>
+          <ellipse cx="154" cy="104" rx="5.5" ry="7.5" fill="#3a232c"/>
+        </g>
+
+        <!-- Eyes (Happy Arcs on Tap) -->
+        <g id="eyesHappy" style="display: none;">
+          <path d="M78 106 Q86 95 94 106" fill="none" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M146 106 Q154 95 162 106" fill="none" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Yellow Nose -->
+        <ellipse cx="120" cy="114" rx="7.5" ry="5.5" fill="#ffd13b" stroke="#3a232c" stroke-width="3.5"/>
+
+        <!-- Whiskers Left -->
+        <line x1="34" y1="96" x2="56" y2="100" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="30" y1="112" x2="54" y2="112" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="36" y1="128" x2="58" y2="123" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Whiskers Right -->
+        <line x1="206" y1="96" x2="184" y2="100" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="210" y1="112" x2="186" y2="112" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="204" y1="128" x2="182" y2="123" stroke="#3a232c" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Signature Red/Pink Bow -->
+        <g transform="translate(166, 52) rotate(22)">
+          <ellipse cx="-18" cy="0" rx="16" ry="13" fill="#ff2e63" stroke="#3a232c" stroke-width="4.5"/>
+          <ellipse cx="18" cy="0" rx="16" ry="13" fill="#ff2e63" stroke="#3a232c" stroke-width="4.5"/>
+          <circle cx="-13" cy="0" r="4" fill="#ff7eb3"/>
+          <circle cx="13" cy="0" r="4" fill="#ff7eb3"/>
+          <circle cx="0" cy="0" r="9" fill="#ff2e63" stroke="#3a232c" stroke-width="4.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="btn-row">
+      <button class="action-btn btn-love" id="loveBtn">
+        <span>💖</span>
+        <span>Send Love (<span id="loveCount">1</span>)</span>
+      </button>
+      <button class="action-btn btn-note" id="noteBtn">
+        <span>💌</span>
+        <span>Love Note</span>
+      </button>
+    </div>
+
+    <!-- Hidden Love Note -->
+    <div class="love-note" id="loveNote">
+      <p>
+        <strong>Dear Shaco,</strong><br />
+        You make every single day brighter and sweeter than strawberry milk! 🍓🎀<br />
+        <em>— Forever your #1 fan ♡</em>
+      </p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Copied https://iloveshaco! 🎀</div>
+
+  <script>
+    const phrases = [
+      "shaco is my favorite person! ♡",
+      "sending 1,000,000 hugs to shaco! 🎀",
+      "i love shaco so much!! 💖",
+      "shaco = cutest in the world ✨",
+      "hello kitty approves of shaco! 🍓",
+      "thinking about shaco 24/7 ♡"
+    ];
+
+    const kittyStage = document.getElementById('kittyStage');
+    const speechBubble = document.getElementById('speechBubble');
+    const eyesOpen = document.getElementById('eyesOpen');
+    const eyesHappy = document.getElementById('eyesHappy');
+    const loveBtn = document.getElementById('loveBtn');
+    const loveCountEl = document.getElementById('loveCount');
+    const noteBtn = document.getElementById('noteBtn');
+    const loveNote = document.getElementById('loveNote');
+    const copyBtn = document.getElementById('copyBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const toast = document.getElementById('toast');
+
+    let count = 1;
+    let phraseIndex = 0;
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playChime() {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    function spawnFloater(x, y) {
+      const icons = ['💖', '🎀', '🌸', '💕', '✨', '🍓'];
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1400);
+    }
+
+    function triggerKitty(x, y) {
+      count++;
+      loveCountEl.textContent = count;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      speechBubble.textContent = phrases[phraseIndex];
+
+      kittyStage.classList.remove('bounce');
+      void kittyStage.offsetWidth;
+      kittyStage.classList.add('bounce');
+
+      eyesOpen.style.display = 'none';
+      eyesHappy.style.display = 'inline';
+      clearTimeout(window.eyeTimer);
+      window.eyeTimer = setTimeout(() => {
+        eyesOpen.style.display = 'inline';
+        eyesHappy.style.display = 'none';
+      }, 650);
+
+      playChime();
+      spawnFloater(x, y);
+    }
+
+    kittyStage.addEventListener('click', (e) => {
+      triggerKitty(e.clientX, e.clientY);
+    });
+
+    loveBtn.addEventListener('click', (e) => {
+      const rect = kittyStage.getBoundingClientRect();
+      triggerKitty(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    noteBtn.addEventListener('click', () => {
+      loveNote.classList.toggle('open');
+      playChime();
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('https://iloveshaco');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('button') && !e.target.closest('#kittyStage')) {
+        spawnFloater(e.clientX, e.clientY);
+      }
+    });
+  </script>
+</body>
+</html>
